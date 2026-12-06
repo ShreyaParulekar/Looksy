@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+<defs>
+<radialGradient id="g" cx="50%" cy="40%" r="80%"><stop offset="0%" stop-color="#18181B"/><stop offset="100%" stop-color="#0B0B0D"/></radialGradient>
+<pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.5" fill="#24262B"/></pattern>
+<linearGradient id="redg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FF5A3C"/><stop offset="100%" stop-color="#FF2D16"/></linearGradient>
+</defs>
+<rect width="1200" height="675" fill="url(#g)"/><rect width="1200" height="675" fill="url(#dots)"/>
+<!-- envelope -->
+<g transform="translate(300 300) rotate(-5)">
+<rect x="-200" y="-130" width="400" height="260" rx="14" fill="#141417" stroke="#3A3D42" stroke-width="2"/>
+<path d="M-200 -130 L0 0 L200 -130" fill="none" stroke="#4A4D52" stroke-width="4"/>
+<circle cx="0" cy="20" r="46" fill="none" stroke="#FF2D16" stroke-width="5"/>
+<rect x="-5" y="-4" width="10" height="30" rx="5" fill="#FF2D16"/>
+<circle cx="0" cy="40" r="6" fill="#FF2D16"/>
+<rect x="-150" y="80" width="140" height="10" rx="5" fill="#2A2D31"/>
+<rect x="-150" y="106" width="90" height="10" rx="5" fill="#2A2D31"/>
+</g>
+<!-- checklist card -->
+<g transform="translate(780 340)">
+<rect x="-220" y="-190" width="440" height="380" rx="18" fill="#141417" stroke="#3A3D42" stroke-width="2"/>
+<rect x="-220" y="-190" width="440" height="56" rx="18" fill="#1B1C20"/>
+<rect x="-220" y="-162" width="440" height="28" fill="#1B1C20"/>
+<rect x="-186" y="-166" width="90" height="12" rx="6" fill="#FF2D16"/>
+<g>
+<rect x="-186" y="-96" width="34" height="34" rx="8" fill="#FF2D16"/>
+<path d="M-174 -80 L-168 -72 L-156 -86" stroke="#0B0B0D" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="-130" y="-90" width="280" height="12" rx="6" fill="#3A3D42"/>
+</g>
+<g>
+<rect x="-186" y="-34" width="34" height="34" rx="8" fill="#FF2D16"/>
+<path d="M-174 -18 L-168 -10 L-156 -24" stroke="#0B0B0D" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="-130" y="-28" width="220" height="12" rx="6" fill="#3A3D42"/>
+</g>
+<g>
+<rect x="-186" y="28" width="34" height="34" rx="8" fill="none" stroke="#4A4D52" stroke-width="3"/>
+<rect x="-130" y="34" width="300" height="12" rx="6" fill="#2A2D31"/>
+</g>
+<g>
+<rect x="-186" y="90" width="34" height="34" rx="8" fill="none" stroke="#4A4D52" stroke-width="3"/>
+<rect x="-130" y="96" width="180" height="12" rx="6" fill="#2A2D31"/>
+</g>
+</g>
+<!-- shield behind card -->
+<path d="M960 130 C 1040 100, 1090 92, 1090 92 L1090 240 C1090 320, 1030 370, 960 396 C 890 370, 830 320, 830 240 L830 92 C830 92, 880 100, 960 130 Z" fill="none" stroke="#3A3D42" stroke-width="3"/>
+<path d="M960 160 C 1020 138, 1056 132, 1056 132 L1056 240 C1056 300, 1010 338, 960 360 C 910 338, 864 300, 864 240 L864 132 C864 132, 900 138, 960 160 Z" fill="none" stroke="#FF2D16" stroke-width="3" opacity=".6"/>
+<rect x="24" y="24" width="1152" height="627" fill="none" stroke="#26282C"/>
+<text x="56" y="640" font-family="monospace" font-size="15" letter-spacing="4" fill="#6B6F73">LOOKSY INSIGHTS</text>
+</svg>

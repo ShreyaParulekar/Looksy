@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+<defs>
+<radialGradient id="g" cx="50%" cy="38%" r="80%"><stop offset="0%" stop-color="#18181B"/><stop offset="100%" stop-color="#0B0B0D"/></radialGradient>
+<pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.5" fill="#24262B"/></pattern>
+<linearGradient id="redg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FF5A3C"/><stop offset="100%" stop-color="#FF2D16"/></linearGradient>
+</defs>
+<rect width="1200" height="675" fill="url(#g)"/><rect width="1200" height="675" fill="url(#dots)"/>
+<!-- padlock with broken shackle -->
+<g transform="translate(600 340)">
+<path d="M-90 -10 v-50 a90 90 0 0 1 180 0 v50" fill="none" stroke="#FF2D16" stroke-width="16" stroke-linecap="round"/>
+<path d="M30 -100 a90 90 0 0 0 -40 78" fill="none" stroke="#FF2D16" stroke-width="16" stroke-linecap="round"/>
+<rect x="-130" y="-10" width="260" height="210" rx="22" fill="#141417" stroke="#3A3D42" stroke-width="3"/>
+<circle cx="0" cy="70" r="30" fill="none" stroke="url(#redg)" stroke-width="10"/>
+<rect x="-8" y="80" width="16" height="60" rx="8" fill="url(#redg)"/>
+<rect x="-150" y="-160" width="300" height="16" rx="8" fill="#24262B"/>
+<rect x="-110" y="-196" width="220" height="12" rx="6" fill="#2A2D31"/>
+</g>
+</svg>

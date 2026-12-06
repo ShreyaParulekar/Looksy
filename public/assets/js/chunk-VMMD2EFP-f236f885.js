@@ -1,0 +1,2 @@
+import{c as s}from"/assets/js/chunk-YVT73FKN-43818e0f.js";import{a as f}from"/assets/js/chunk-SWYZG2NI-441714db.js";import{e as o}from"/assets/js/chunk-WLHSDIGQ-997a23cc.js";var e=o(f(),1);function l(r){let t=(0,e.useRef)(r);return(0,e.useInsertionEffect)(()=>{t.current=r},[r]),s((...n)=>{let u=t.current;return u(...n)},[])}export{l as a};
+//# sourceMappingURL=/assets/js/chunk-VMMD2EFP-f236f885.js.map

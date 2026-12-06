@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+<defs>
+<radialGradient id="g" cx="50%" cy="40%" r="80%"><stop offset="0%" stop-color="#18181B"/><stop offset="100%" stop-color="#0B0B0D"/></radialGradient>
+<pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.5" fill="#24262B"/></pattern>
+<linearGradient id="redg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FF5A3C"/><stop offset="100%" stop-color="#FF2D16"/></linearGradient>
+</defs>
+<rect width="1200" height="675" fill="url(#g)"/><rect width="1200" height="675" fill="url(#dots)"/>
+<!-- shield -->
+<g transform="translate(600 330)">
+<path d="M0 -210 C 110 -170, 170 -160, 170 -160 L170 40 C170 140, 90 200, 0 230 C -90 200, -170 140, -170 40 L-170 -160 C-170 -160, -110 -170, 0 -210 Z" fill="#141417" stroke="#3A3D42" stroke-width="3"/>
+<path d="M0 -170 C 90 -136, 140 -128, 140 -128 L140 40 C140 118, 76 168, 0 194 C -76 168, -140 118, -140 40 L-140 -128 C-140 -128, -90 -136, 0 -170 Z" fill="none" stroke="#FF2D16" stroke-width="2" opacity=".5"/>
+<!-- folder -->
+<g transform="translate(-10 -20)">
+<path d="M-90 -70 L-90 -20 L-40 -20 L-20 10 L110 10 L110 -70 Z" fill="#1B1C20" stroke="#F3F3F1" stroke-width="5" stroke-linejoin="round"/>
+<rect x="-90" y="10" width="200" height="130" rx="10" fill="#1B1C20" stroke="#F3F3F1" stroke-width="5"/>
+</g>
+<!-- padlock -->
+<g transform="translate(40 60)">
+<rect x="-46" y="-8" width="92" height="76" rx="12" fill="#141417" stroke="#FF2D16" stroke-width="5"/>
+<path d="M-30 -8 L-30 -34 A30 30 0 0 1 30 -34 L30 -8" fill="none" stroke="#FF2D16" stroke-width="8"/>
+<circle cx="0" cy="22" r="10" fill="#FF2D16"/>
+<rect x="-4" y="28" width="8" height="22" rx="4" fill="#FF2D16"/>
+</g>
+<!-- circular arrows = backup -->
+<g transform="translate(150 120)">
+<path d="M-40 -60 A72 72 0 1 1 -72 0" fill="none" stroke="#6B6F73" stroke-width="6" stroke-linecap="round"/>
+<path d="M-84 -16 L-72 4 L-52 -12" fill="none" stroke="#6B6F73" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<!-- alert -->
+<g transform="translate(120 -140)">
+<circle r="34" fill="url(#redg)"/>
+<rect x="-4" y="-18" width="8" height="24" rx="4" fill="#0B0B0D"/>
+<circle cx="0" cy="14" r="5" fill="#0B0B0D"/>
+</g>
+</g>
+<!-- hourglass / clock bottom-right -->
+<g transform="translate(960 480)">
+<circle r="110" fill="#141417" stroke="#3A3D42" stroke-width="3"/>
+<circle r="86" fill="none" stroke="#4A4D52" stroke-width="3"/>
+<g stroke="#F3F3F1" stroke-width="7" stroke-linecap="round">
+<line x1="0" y1="0" x2="0" y2="-58"/><line x1="0" y1="0" x2="40" y2="20"/>
+</g>
+<circle r="9" fill="#FF2D16"/>
+<g fill="#3A3D42"><rect x="-4" y="-84" width="8" height="16" rx="4"/><rect x="-4" y="68" width="8" height="16" rx="4"/></g>
+</g>
+<rect x="24" y="24" width="1152" height="627" fill="none" stroke="#26282C"/>
+<text x="56" y="640" font-family="monospace" font-size="15" letter-spacing="4" fill="#6B6F73">LOOKSY INSIGHTS</text>
+</svg>

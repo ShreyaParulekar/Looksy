@@ -1,0 +1,34 @@
+<script>
+/* LOOKSY nav guard: the Framer runtime resolves some page-links to "./"
+   and its SPA router cannot load non-Framer routes. Restore correct hrefs
+   and force full page loads for internal navigation. */
+(function(){
+var R={"threat scanner":"/threat-scanner","security insights":"/security-insights","emergency guide":"/emergency-guide","about":"/about","home":"/","looksy":"/"};
+function norm(s){return (s||'').replace(/\s+/g,' ').trim().toLowerCase().replace(/\s*→\s*$/,'').trim()}
+var scheduled=false;
+function fix(){
+ scheduled=false;
+ var as=document.querySelectorAll('a[href]');
+ for(var i=0;i<as.length;i++){
+  var a=as[i],t=norm(a.textContent);
+  if(R[t]&&a.getAttribute('href')!==R[t])a.setAttribute('href',R[t]);
+ }
+}
+function queue(){if(!scheduled){scheduled=true;requestAnimationFrame(fix)}}
+setTimeout(fix,200);setTimeout(fix,1200);setTimeout(fix,3500);
+if(window.MutationObserver)new MutationObserver(queue).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['href']});
+document.addEventListener('click',function(e){
+ var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
+ if(!a)return;
+ var h=a.getAttribute('href')||'';
+ if(!h||h.charAt(0)==='#')return;
+ if(/^(https?:|mailto:|tel:)/i.test(h))return;
+ var u;try{u=new URL(h,location.href)}catch(e){return}
+ if(u.origin!==location.origin)return;
+ var t=norm(a.textContent);
+ if(R[t])u.pathname=R[t];
+ e.preventDefault();e.stopImmediatePropagation();
+ location.href=u.pathname+u.search+u.hash;
+},true);
+})();
+</script>

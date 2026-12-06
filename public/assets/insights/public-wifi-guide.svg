@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+<defs>
+<radialGradient id="g" cx="50%" cy="40%" r="80%"><stop offset="0%" stop-color="#18181B"/><stop offset="100%" stop-color="#0B0B0D"/></radialGradient>
+<pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.5" fill="#24262B"/></pattern>
+<linearGradient id="redg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FF5A3C"/><stop offset="100%" stop-color="#FF2D16"/></linearGradient>
+</defs>
+<rect width="1200" height="675" fill="url(#g)"/><rect width="1200" height="675" fill="url(#dots)"/>
+<g transform="translate(420 330)" fill="none" stroke-linecap="round">
+<path d="M-120 60 A120 120 0 0 1 120 60" stroke="#3A3D42" stroke-width="10"/>
+<path d="M-80 40 A80 80 0 0 1 80 40" stroke="#4A4D52" stroke-width="10"/>
+<path d="M-40 20 A40 40 0 0 1 40 20" stroke="url(#redg)" stroke-width="10"/>
+<circle cx="0" cy="60" r="12" fill="#FF2D16" stroke="none"/>
+</g>
+<g transform="translate(420 470)">
+<rect x="-140" y="-50" width="280" height="90" rx="10" fill="#141417" stroke="#33363B" stroke-width="3"/>
+<rect x="-120" y="-36" width="240" height="60" rx="6" fill="#0B0B0D"/>
+<rect x="-100" y="-18" width="140" height="8" rx="4" fill="#3A3D42"/>
+<rect x="-100" y="-4" width="100" height="8" rx="4" fill="#FF2D16" opacity=".7"/>
+<rect x="-160" y="40" width="320" height="12" rx="6" fill="#33363B"/>
+</g>
+<g transform="translate(800 320)">
+<path d="M0 -80 L70 10 L56 80 L-56 80 L-70 10 Z" fill="none" stroke="url(#redg)" stroke-width="6" stroke-linejoin="round"/>
+<rect x="-16" y="-10" width="32" height="36" rx="6" fill="#FF2D16"/>
+<path d="M-24 -10 L-24 -34 A24 24 0 0 1 24 -34 L24 -10" fill="none" stroke="#FF2D16" stroke-width="8" stroke-linecap="round"/>
+</g>
+<g transform="translate(980 200)">
+<path d="M-60 0 C-30 -40 30 -40 60 0 C30 40 -30 40 -60 0 Z" fill="none" stroke="#4A4D52" stroke-width="5"/>
+<circle cx="0" cy="0" r="16" fill="none" stroke="#FF2D16" stroke-width="5"/>
+<circle cx="0" cy="0" r="7" fill="#FF2D16"/>
+</g>
+<rect x="24" y="24" width="1152" height="627" fill="none" stroke="#26282C"/>
+<text x="56" y="640" font-family="monospace" font-size="15" letter-spacing="4" fill="#6B6F73">LOOKSY INSIGHTS</text>
+</svg>

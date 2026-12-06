@@ -1,0 +1,79 @@
+<section class="si-news" id="siNews">
+<style>
+.si-news{max-width:1360px;margin:0 auto;padding:96px 40px 40px}
+.si-news .si-k{font-family:"Geist Mono","Geist Mono Placeholder",monospace;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#FF2D16;display:block;margin-bottom:14px}
+.si-news h2{font-family:"Saira Extra Condensed","Saira Extra Condensed Placeholder",sans-serif;font-weight:100;font-size:clamp(44px,6vw,84px);line-height:.95;text-transform:uppercase;color:#F3F3F1;margin:0 0 18px;letter-spacing:-0.005em}
+.si-news .si-sub{font-family:"Geist","Geist Placeholder",sans-serif;font-size:17px;line-height:1.6;color:#A3A7AA;max-width:560px;margin:0 0 34px}
+.si-status{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:14px 20px;margin-bottom:30px;font-family:"Geist Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8C9095}
+.si-status b{color:#D6D8DA;font-weight:500}
+.si-filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px;align-items:center}
+.si-chip{font-family:"Geist",sans-serif;font-size:12px;font-weight:500;color:#A3A7AA;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:7px 14px;cursor:pointer;transition:all .2s}
+.si-chip:hover{border-color:rgba(255,45,22,.5);color:#F3F3F1}
+.si-chip.on{background:#FF2D16;border-color:#FF2D16;color:#fff}
+.si-chip.dim{color:#6B6F73;border-color:rgba(255,255,255,.06)}
+.si-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:1100px){.si-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.si-news{padding:72px 20px 32px}.si-grid{grid-template-columns:1fr}}
+.si-card{display:flex;flex-direction:column;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:22px 22px 18px;text-decoration:none;color:inherit;transition:border-color .25s,transform .25s,background .25s}
+.si-card:hover{border-color:rgba(255,45,22,.45);background:rgba(255,45,22,.04);transform:translateY(-2px)}
+.si-card .si-t{font-family:"Geist","Geist Placeholder",sans-serif;font-size:16px;font-weight:500;line-height:1.4;color:#F3F3F1;margin:0 0 10px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.si-card .si-x{font-size:13px;line-height:1.6;color:#8C9095;margin:0 0 16px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;flex:1}
+.si-card .si-m{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-family:"Geist Mono",monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#6B6F73}
+.si-card .si-m .si-src{color:#A3A7AA}
+.si-card .si-m .si-cat{color:#FF2D16;border:1px solid rgba(255,45,22,.3);border-radius:4px;padding:2px 6px}
+.si-card .si-more{margin-top:14px;font-size:12px;font-weight:500;color:#FF2D16;letter-spacing:.04em}
+.si-empty,.si-loading{border:1px dashed rgba(255,255,255,.14);border-radius:16px;padding:48px 24px;text-align:center;color:#8C9095;font-size:14px;font-family:"Geist",sans-serif}
+.si-note{margin-top:26px;font-size:12px;color:#6B6F73;font-family:"Geist",sans-serif;line-height:1.7;max-width:640px}
+</style>
+<div style="max-width:1360px;margin:0 auto;padding:0 40px"><span class="si-k">Reported threats</span><h2>What attackers are doing now.</h2><p class="si-sub">Curated cybersecurity news aggregated from public security feeds, refreshed daily. Timestamps and sources are shown for every item — verify details with the original report.</p></div>
+<div style="max-width:1360px;margin:0 auto;padding:0 40px">
+<div class="si-status" id="siStatus"><span>Loading feed status…</span></div>
+<div class="si-filters" id="siFilters"></div>
+<div class="si-grid" id="siGrid"><div class="si-loading">Loading latest reports…</div></div>
+<p class="si-note">Articles are aggregated from public RSS feeds (The Hacker News, BleepingComputer, SecurityWeek, Google News) and stored for 30 days. This is a periodically refreshed digest — not a live news wire. LOOKSY does not endorse every linked source; always read the original before acting.</p>
+</div>
+</section>
+<script>
+(function(){
+var grid=document.getElementById('siGrid'),filters=document.getElementById('siFilters'),status=document.getElementById('siStatus');
+var state={articles:[],meta:{},categories:[],region:'',category:''};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function fmt(iso){try{var d=new Date(iso);return d.toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hour12:false})+' IST'}catch(e){return ''}}
+function rel(iso){var t=new Date(iso).getTime();if(!t)return'';var h=(Date.now()-t)/36e5;if(h<1)return Math.max(1,Math.round(h*60))+'m ago';if(h<24)return Math.round(h)+'h ago';var d=h/24;if(d<30)return Math.round(d)+'d ago';return fmt(iso)}
+function renderStatus(){
+ var m=state.meta||{},parts=[];
+ if(m.lastSuccessAt)parts.push('Last updated <b>'+esc(fmt(m.lastSuccessAt))+'</b>');
+ else if(m.lastAttemptAt)parts.push('Last attempt <b>'+esc(fmt(m.lastAttemptAt))+'</b>');
+ else parts.push('Awaiting first scheduled refresh');
+ if(m.nextRefreshAt)parts.push('Next refresh <b>'+esc(fmt(m.nextRefreshAt))+'</b>');
+ parts.push('<b>'+state.articles.length+'</b> stored reports');
+ status.innerHTML=parts.map(function(p){return '<span>'+p+'</span>'}).join('');
+}
+function renderFilters(){
+ var regs=[['','All regions'],['india','India'],['global','Global']];
+ var cats=[''].concat(state.categories);
+ filters.innerHTML=regs.map(function(r){return '<button class="si-chip'+(state.region===r[0]?' on':'')+'" data-r="'+r[0]+'">'+r[1]+'</button>'}).join('')
+  +'<span style="width:1px;height:18px;background:rgba(255,255,255,.12);margin:0 6px"></span>'
+  +cats.map(function(c){return '<button class="si-chip dim'+(state.category===c?' on':'')+'" data-c="'+esc(c)+'">'+(c||'All topics')+'</button>'}).join('');
+ filters.querySelectorAll('[data-r]').forEach(function(b){b.onclick=function(){state.region=b.dataset.r;renderFilters();renderGrid()}});
+ filters.querySelectorAll('[data-c]').forEach(function(b){b.onclick=function(){state.category=b.dataset.c;renderFilters();renderGrid()}});
+}
+function renderGrid(){
+ var list=state.articles.filter(function(a){return(!state.region||a.region===state.region)&&(!state.category||a.categories.indexOf(state.category)>=0)});
+ if(!list.length){grid.innerHTML='<div class="si-empty" style="grid-column:1/-1">No reports match those filters.</div>';return}
+ grid.innerHTML=list.slice(0,60).map(function(a){
+  var cats=(a.categories||[]).slice(0,3).map(function(c){return '<span class="si-cat">'+esc(c)+'</span>'}).join('');
+  return '<a class="si-card" href="'+esc(a.url)+'" target="_blank" rel="noopener noreferrer">'
+   +'<div class="si-t">'+esc(a.title)+'</div>'
+   +(a.summary?'<p class="si-x">'+esc(a.summary)+'</p>':'<p class="si-x"></p>')
+   +'<div class="si-m"><span class="si-src">'+esc(a.source||'Unknown source')+'</span><span>·</span><span>'+esc(rel(a.publishedAt))+'</span>'+cats+'</div>'
+   +'<span class="si-more">Read report →</span></a>';
+ }).join('');
+}
+fetch('/api/insights/articles').then(function(r){return r.json()}).then(function(d){
+ if(d&&d.configured===false){status.innerHTML='<span>Insights feed is not configured on this deployment.</span>';grid.innerHTML='<div class="si-empty" style="grid-column:1/-1">The report feed is unavailable right now — check back later.</div>';return}
+ state.articles=d.articles||[];state.meta=d.meta||{};state.categories=d.categories||[];
+ renderStatus();renderFilters();renderGrid();
+}).catch(function(){status.innerHTML='<span>Could not load feed status.</span>';grid.innerHTML='<div class="si-empty" style="grid-column:1/-1">The report feed could not be loaded. Please try again later.</div>'});
+})();
+</script>

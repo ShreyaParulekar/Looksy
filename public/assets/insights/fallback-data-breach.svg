@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+<defs>
+<radialGradient id="g" cx="50%" cy="38%" r="80%"><stop offset="0%" stop-color="#18181B"/><stop offset="100%" stop-color="#0B0B0D"/></radialGradient>
+<pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.5" fill="#24262B"/></pattern>
+<linearGradient id="redg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FF5A3C"/><stop offset="100%" stop-color="#FF2D16"/></linearGradient>
+</defs>
+<rect width="1200" height="675" fill="url(#g)"/><rect width="1200" height="675" fill="url(#dots)"/>
+<!-- database cylinder with a crack leaking records -->
+<g transform="translate(600 330)">
+<ellipse cx="0" cy="-110" rx="150" ry="34" fill="#1C1E21" stroke="#3A3D42" stroke-width="3"/>
+<path d="M-150 -110 v220 a150 34 0 0 0 300 0 v-220" fill="#141417" stroke="#3A3D42" stroke-width="3"/>
+<ellipse cx="0" cy="110" rx="150" ry="34" fill="#1C1E21" stroke="#3A3D42" stroke-width="3"/>
+<path d="M-120 -60 h240 M-132 -20 h264 M-138 20 h276 M-142 60 h284" stroke="#2A2D31" stroke-width="6"/>
+<path d="M40 -118 l14 20 -18 8 22 14 -10 16" fill="none" stroke="url(#redg)" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="52" cy="-86" r="4" fill="#FF2D16"/>
+<circle cx="30" cy="-60" r="4" fill="#FF2D16" opacity=".7"/>
+<circle cx="66" cy="-40" r="4" fill="#FF2D16" opacity=".5"/>
+</g>
+</svg>

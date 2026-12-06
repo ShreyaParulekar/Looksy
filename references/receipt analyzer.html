@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Receipt Printer Checkout</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  
+  body {
+    background: #e8e8e8;
+    padding: 20px;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+
+  /* STEA Code Standard Stage */
+  .stage {
+    width: 600px;
+    height: 440px; 
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    position: relative;
+    padding-top: 10px;
+  }
+
+  /* ---------------- MACHINE ---------------- */
+  .printer {
+    position: relative;
+    width: 260px;
+    background: #2c2c2e;
+    border-radius: 20px;
+    padding: 12px 12px 18px;
+    box-shadow: 
+      0 20px 36px -20px rgba(0,0,0,0.55),
+      0 6px 14px -8px rgba(0,0,0,0.24),
+      inset 0 1px 0 rgba(255,255,255,0.14),
+      inset 0 -1px 0 rgba(0,0,0,0.55);
+    z-index: 10;
+    border: 1px solid rgba(255,255,255,0.05);
+    flex-shrink: 0;
+  }
+
+  /* Paper slot */
+  .printer::after {
+    content: '';
+    position: absolute;
+    bottom: 8px;
+    left: 20px;
+    right: 20px;
+    height: 6px;
+    background: #0a0a0a;
+    border-radius: 3px;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.8);
+    z-index: 40;
+  }
+
+  .printer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    height: 30px;
+    position: relative;
+    z-index: 10;
+  }
+
+  .logo-placeholder {
+    width: 18px;
+    height: 18px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+  }
+  .logo-placeholder svg { width: 10px; height: 10px; fill: currentColor; }
+
+  .home-btn {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(255,255,255,0.08);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 3px 6px;
+    font-size: 9px;
+    font-weight: 500;
+    cursor: pointer;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.1), 0 2px 4px rgba(0,0,0,0.2);
+  }
+  .home-btn svg { width: 9px; height: 9px; fill: currentColor; }
+
+  .screen {
+    background: #1c1c1e;
+    border-radius: 10px;
+    padding: 10px;
+    position: relative;
+    z-index: 10;
+    box-shadow: inset 0 2px 10px rgba(0,0,0,0.5);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.03);
+  }
+
+  .screen-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+
+  .screen-title { font-size: 12px; font-weight: 500; margin-bottom: 2px; }
+  .screen-sub { font-size: 10px; color: #a1a1a6; }
+  .screen-price { font-size: 13px; font-weight: 600; }
+
+  .status-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    color: #a1a1a6;
+    font-weight: 500;
+  }
+
+  .spinner {
+    width: 12px;
+    height: 12px;
+    border: 2px solid rgba(255,255,255,0.1);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .check-icon {
+    display: none;
+    width: 12px;
+    height: 12px;
+    color: #30d158;
+  }
+  .check-icon svg { width: 100%; height: 100%; fill: currentColor; }
+
+  /* ---------------- OUTPUT / PAPER ---------------- */
+  .output-container {
+    position: relative;
+    width: 208px; 
+    height: auto; 
+    margin-top: -10px; 
+    z-index: 5;
+  }
+
+  .output-shadow {
+    position: absolute;
+    top: 4px;
+    left: 20px;
+    right: 20px;
+    height: 6px;
+    background: rgba(0,0,0,0.75);
+    filter: blur(4px);
+    z-index: 20;
+  }
+
+  .paper-clip {
+    overflow: hidden;
+    height: 280px; 
+    padding-top: 12px;
+  }
+
+  .paper-wrapper {
+    position: relative;
+    transform: translate3d(0, -100%, 0); /* FORCE GPU ACCELERATION */
+    will-change: transform;
+    transition: transform 1.75s cubic-bezier(0.77, 0, 0.175, 1);
+    filter: drop-shadow(0 8px 24px rgba(0,0,0,0.25));
+  }
+
+  .paper-wrapper.printing {
+    animation: feedPaper 1.75s linear forwards;
+  }
+
+  /* Optimized GPU keyframes */
+  @keyframes feedPaper {
+    0%   { transform: translate3d(0, -100%, 0); }
+    7.5% { transform: translate3d(0, -91%, 0); }
+    10.5%{ transform: translate3d(0, -91%, 0); }
+    18%  { transform: translate3d(0, -81%, 0); }
+    21%  { transform: translate3d(0, -81%, 0); }
+    28.5%{ transform: translate3d(0, -70%, 0); }
+    31.5%{ transform: translate3d(0, -70%, 0); }
+    39%  { transform: translate3d(0, -58%, 0); }
+    42%  { transform: translate3d(0, -58%, 0); }
+    49.5%{ transform: translate3d(0, -45%, 0); }
+    52.5%{ transform: translate3d(0, -45%, 0); }
+    60%  { transform: translate3d(0, -32%, 0); }
+    63%  { transform: translate3d(0, -32%, 0); }
+    70.5%{ transform: translate3d(0, -20%, 0); }
+    73.5%{ transform: translate3d(0, -20%, 0); }
+    81%  { transform: translate3d(0, -10%, 0); }
+    84%  { transform: translate3d(0, -10%, 0); }
+    91.5%{ transform: translate3d(0, -3%, 0); }
+    94.5%{ transform: translate3d(0, -3%, 0); }
+    100% { transform: translate3d(0, 0%, 0); }
+  }
+
+  .paper {
+    background: #fbfbfd;
+    color: #1d1d1f;
+    padding: 16px 14px 20px;
+    height: 268px; 
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    position: relative;
+    /* Simplified clip path for better performance */
+    clip-path: polygon(
+      0 0, 100% 0, 100% calc(100% - 4px),
+      98% 100%, 96% calc(100% - 4px), 94% 100%, 92% calc(100% - 4px), 90% 100%, 88% calc(100% - 4px), 86% 100%, 84% calc(100% - 4px), 82% 100%, 80% calc(100% - 4px), 78% 100%, 76% calc(100% - 4px), 74% 100%, 72% calc(100% - 4px), 70% 100%, 68% calc(100% - 4px), 66% 100%, 64% calc(100% - 4px), 62% 100%, 60% calc(100% - 4px), 58% 100%, 56% calc(100% - 4px), 54% 100%, 52% calc(100% - 4px), 50% 100%, 48% calc(100% - 4px), 46% 100%, 44% calc(100% - 4px), 42% 100%, 40% calc(100% - 4px), 38% 100%, 36% calc(100% - 4px), 34% 100%, 32% calc(100% - 4px), 30% 100%, 28% calc(100% - 4px), 26% 100%, 24% calc(100% - 4px), 22% 100%, 20% calc(100% - 4px), 18% 100%, 16% calc(100% - 4px), 14% 100%, 12% calc(100% - 4px), 10% 100%, 8% calc(100% - 4px), 6% 100%, 4% calc(100% - 4px), 2% 100%, 0 calc(100% - 4px)
+    );
+    transform: translateZ(0); /* Force hardware acceleration on paper */
+  }
+
+  .paper::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(0,0,0,0.04) 1px, transparent 1px);
+    background-size: 4px 4px;
+    pointer-events: none;
+  }
+
+  .receipt-logo {
+    width: 18px;
+    height: 18px;
+    background: #1d1d1f;
+    margin: 0 auto 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+  }
+  .receipt-logo svg { width: 10px; height: 10px; fill: currentColor; }
+
+  .dashed-line {
+    border-top: 1px dashed rgba(0,0,0,0.15);
+    margin: 8px 0;
+  }
+
+  .row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    margin-bottom: 3px;
+    line-height: 1.3;
+  }
+  .row.bold { font-weight: 700; font-size: 11px; margin-top: 8px; margin-bottom: 4px; }
+  .row.faint { color: #6e6e73; font-size: 9px; margin-bottom: 3px; }
+
+  .barcode {
+    margin-top: 14px;
+    display: flex;
+    justify-content: center;
+    height: 24px;
+    gap: 1px;
+  }
+  .barcode span { background: #1d1d1f; height: 100%; }
+  .barcode-text { text-align: center; font-size: 7px; color: #6e6e73; margin-top: 4px; letter-spacing: 1px; }
+
+  /* ---------------- CONTROLS ---------------- */
+  .controls {
+    margin-top: 12px;
+    display: flex;
+    gap: 20px;
+    z-index: 50;
+    position: relative;
+  }
+  
+  .ctrl-btn {
+    background: none;
+    border: none;
+    color: #6e6e73;
+    font-family: inherit;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+  .ctrl-btn:hover { color: #1d1d1f; }
+  .ctrl-btn svg { width: 12px; height: 12px; fill: currentColor; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .paper-wrapper.printing { animation: none; transform: translate3d(0, 0, 0); }
+    .spinner { animation: none; }
+  }
+</style>
+<style></style></head>
+<body>
+
+<div class="stage" id="stage">
+  
+  <!-- MACHINE -->
+  <div class="printer">
+    <div class="printer-header">
+      <div class="logo-placeholder">
+        <svg viewBox="0 0 24 24"><path d="M12 2L2 22h20L12 2zm0 4.5l6 13.5H6l6-13.5z"/></svg>
+      </div>
+      <button class="home-btn">
+        <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+        Home
+      </button>
+    </div>
+
+    <div class="screen">
+      <div class="screen-row">
+        <div>
+          <div class="screen-title">Pro plan</div>
+          <div class="screen-sub">Annual subscription</div>
+        </div>
+        <div class="screen-price">£230.40</div>
+      </div>
+      <div class="status-row">
+        <div class="spinner" id="spinner"></div>
+        <svg class="check-icon" id="checkIcon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+        <span id="statusText">Processing your order</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- OUTPUT -->
+  <div class="output-container">
+    <div class="output-shadow"></div>
+    
+    <div class="paper-clip">
+      <div class="paper-wrapper" id="paperWrapper">
+        <article class="paper">
+          <div class="receipt-logo">
+            <svg viewBox="0 0 24 24"><path d="M12 2L2 22h20L12 2zm0 4.5l6 13.5H6l6-13.5z"/></svg>
+          </div>
+          
+          <div class="dashed-line"></div>
+          
+          <div class="row bold"><span>PRO PLAN</span><span>£192.00</span></div>
+          <div class="row faint">Annual subscription</div>
+          
+          <div class="dashed-line"></div>
+          
+          <div class="row"><span>Subtotal</span><span>£192.00</span></div>
+          <div class="row"><span>Tax</span><span>£38.40</span></div>
+          
+          <div class="row bold"><span>TOTAL PAID</span><span>£230.40</span></div>
+          
+          <div class="dashed-line"></div>
+          
+          <div class="row"><span>Order</span><span>ORD-2048</span></div>
+          <div class="row"><span>Paid with</span><span>Visa •••• 4242</span></div>
+          <div class="row"><span>Date</span><span>11 AUG 2026 · 14:32</span></div>
+          
+          <div class="barcode" id="barcode"></div>
+          <div class="barcode-text">ORD 2048</div>
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTROLS -->
+  <div class="controls" id="controls" style="display:none;">
+    <button class="ctrl-btn" id="replayBtn">
+      <svg viewBox="0 0 24 24"><path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
+      Replay
+    </button>
+  </div>
+
+</div>
+
+<script>
+  // Generate barcode stripes
+  const barcode = document.getElementById('barcode');
+  const widths = [1, 2, 1, 3, 1, 1, 2, 4, 1, 2, 1, 1, 3, 1, 2, 1, 4, 1, 1, 2, 3, 1, 1, 2, 1, 4, 1, 2, 1, 1];
+  widths.forEach((w, i) => {
+    const span = document.createElement('span');
+    span.style.width = (w * 1.5) + 'px';
+    if (Math.random() > 0.2) barcode.appendChild(span);
+  });
+
+  // Animation Sequence
+  const paperWrapper = document.getElementById('paperWrapper');
+  const spinner = document.getElementById('spinner');
+  const checkIcon = document.getElementById('checkIcon');
+  const statusText = document.getElementById('statusText');
+  const controls = document.getElementById('controls');
+  const stage = document.getElementById('stage');
+
+  let autoplayActive = true;
+  let autoTimer1, autoTimer2, autoTimer3;
+
+  function stopAutoplay() {
+    if (!autoplayActive) return;
+    autoplayActive = false;
+    clearTimeout(autoTimer1);
+    clearTimeout(autoTimer2);
+    clearTimeout(autoTimer3);
+  }
+
+  stage.addEventListener('pointerenter', stopAutoplay);
+  stage.addEventListener('pointerdown', stopAutoplay);
+  stage.addEventListener('keydown', stopAutoplay);
+
+  function startAnimation() {
+    // Reset state
+    paperWrapper.className = 'paper-wrapper';
+    spinner.style.display = 'block';
+    checkIcon.style.display = 'none';
+    statusText.textContent = 'Processing your order';
+    controls.style.display = 'none';
+
+    // 1. Processing stage (1.5 seconds)
+    autoTimer1 = setTimeout(() => {
+      // 2. Printing stage
+      statusText.textContent = 'Printing your receipt';
+      paperWrapper.classList.add('printing');
+
+      // 3. Complete stage (after the 1.75s CSS animation finishes)
+      autoTimer2 = setTimeout(() => {
+        spinner.style.display = 'none';
+        checkIcon.style.display = 'block';
+        statusText.textContent = 'Order complete';
+        
+        if (autoplayActive) {
+          // Loop after 3 seconds if untouched
+          autoTimer3 = setTimeout(() => {
+            if (autoplayActive) startAnimation();
+          }, 3000);
+        } else {
+          controls.style.display = 'flex';
+        }
+      }, 1800);
+
+    }, 1500);
+  }
+
+  // Start on load
+  window.addEventListener('load', startAnimation);
+
+  // Replay button
+  document.getElementById('replayBtn').addEventListener('click', () => {
+    stopAutoplay();
+    startAnimation();
+  });
+</script>
+
+<script></script></body>
+</html> 

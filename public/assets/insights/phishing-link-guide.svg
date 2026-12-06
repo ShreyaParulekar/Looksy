@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+<defs>
+<radialGradient id="g" cx="50%" cy="40%" r="80%"><stop offset="0%" stop-color="#18181B"/><stop offset="100%" stop-color="#0B0B0D"/></radialGradient>
+<pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.5" fill="#24262B"/></pattern>
+<linearGradient id="redg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FF5A3C"/><stop offset="100%" stop-color="#FF2D16"/></linearGradient>
+</defs>
+<rect width="1200" height="675" fill="url(#g)"/><rect width="1200" height="675" fill="url(#dots)"/>
+<!-- envelope -->
+<g transform="translate(340 360) rotate(-6)">
+<rect x="-230" y="-140" width="460" height="280" rx="14" fill="#141417" stroke="#3A3D42" stroke-width="2"/>
+<path d="M-230 -140 L0 10 L230 -140" fill="none" stroke="#4A4D52" stroke-width="4"/>
+<rect x="-190" y="-100" width="120" height="12" rx="6" fill="#3A3D42"/>
+<rect x="-190" y="-66" width="300" height="10" rx="5" fill="#2A2D31"/>
+<rect x="-190" y="-40" width="240" height="10" rx="5" fill="#2A2D31"/>
+<rect x="-190" y="-14" width="280" height="10" rx="5" fill="#2A2D31"/>
+</g>
+<!-- fishing hook -->
+<g transform="translate(640 260)" stroke-linecap="round" fill="none">
+<path d="M0 -140 C 0 -60, 60 -40, 60 20 C 60 90, 0 110, -30 90 C -70 60, -60 10, -30 -10" stroke="#F3F3F1" stroke-width="10"/>
+<path d="M-30 -10 L-30 30" stroke="#F3F3F1" stroke-width="10"/>
+<path d="M60 20 C 60 90, 0 110, -30 90" stroke="url(#redg)" stroke-width="10"/>
+<circle cx="0" cy="140" r="14" fill="#FF2D16" stroke="none"/>
+<!-- line -->
+<line x1="0" y1="-240" x2="0" y2="-140" stroke="#6B6F73" stroke-width="4"/>
+<!-- bait: link icon -->
+<g transform="translate(0 170)">
+<path d="M-46 -10 C-46 -44 -18 -44 0 -30 C18 -44 46 -44 46 -10 C46 14 30 30 12 24" stroke="#F3F3F1" stroke-width="9"/>
+<path d="M0 -30 C0 -50 12 -50 22 -40 M22 -40 L34 -28 M22 -40 L34 -52" stroke="#F3F3F1" stroke-width="9"/>
+<path d="M46 -10 C46 14 30 30 12 24 C-4 20 -14 4 -14 -12" stroke="none"/>
+<circle cx="0" cy="0" r="70" fill="none" stroke="#FF2D16" stroke-width="3" stroke-dasharray="6 10" opacity=".6"/>
+</g>
+</g>
+<!-- URL chain to the right -->
+<g transform="translate(950 420)">
+<g fill="none" stroke="#3A3D42" stroke-width="8">
+<rect x="-140" y="-34" width="200" height="68" rx="34"/>
+<rect x="-60" y="-34" width="200" height="68" rx="34"/>
+</g>
+<g fill="#F3F3F1"><circle cx="-80" cy="0" r="10"/><circle cx="40" cy="0" r="10" fill="#FF2D16"/></g>
+<rect x="-140" y="70" width="200" height="10" rx="5" fill="#2A2D31"/>
+<rect x="-140" y="96" width="140" height="10" rx="5" fill="#2A2D31"/>
+</g>
+<rect x="24" y="24" width="1152" height="627" fill="none" stroke="#26282C"/>
+<text x="56" y="640" font-family="monospace" font-size="15" letter-spacing="4" fill="#6B6F73">LOOKSY INSIGHTS</text>
+</svg>

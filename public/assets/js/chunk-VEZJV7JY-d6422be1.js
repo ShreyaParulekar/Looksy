@@ -1,0 +1,2 @@
+import{a as n}from"/assets/js/chunk-SWYZG2NI-441714db.js";import{e as a}from"/assets/js/chunk-WLHSDIGQ-997a23cc.js";var r=a(n(),1);function o(){return document.body.dataset.framerTheme==="dark"}function u(t){let e=new MutationObserver(t);return e.observe(document.body,{attributes:!0,attributeFilter:["data-framer-theme"]}),()=>e.disconnect()}function c(){return(0,r.useSyncExternalStore)(u,o)}export{o as a,c as b};
+//# sourceMappingURL=/assets/js/chunk-VEZJV7JY-d6422be1.js.map

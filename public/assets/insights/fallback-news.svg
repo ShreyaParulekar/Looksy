@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+<defs>
+<radialGradient id="g" cx="50%" cy="38%" r="80%"><stop offset="0%" stop-color="#18181B"/><stop offset="100%" stop-color="#0B0B0D"/></radialGradient>
+<pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.5" fill="#24262B"/></pattern>
+<linearGradient id="redg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FF5A3C"/><stop offset="100%" stop-color="#FF2D16"/></linearGradient>
+</defs>
+<rect width="1200" height="675" fill="url(#g)"/><rect width="1200" height="675" fill="url(#dots)"/>
+<!-- bulletin board with alert marker -->
+<g transform="translate(600 335)">
+<rect x="-230" y="-160" width="460" height="330" rx="14" fill="#141417" stroke="#3A3D42" stroke-width="3"/>
+<rect x="-196" y="-126" width="392" height="262" rx="8" fill="#1C1E21"/>
+<rect x="-150" y="-80" width="150" height="14" rx="7" fill="#4A4D52"/>
+<rect x="-150" y="-48" width="110" height="10" rx="5" fill="#2A2D31"/>
+<rect x="-150" y="-24" width="130" height="10" rx="5" fill="#2A2D31"/>
+<rect x="-150" y="60" width="300" height="60" rx="8" fill="#0B0B0D" stroke="url(#redg)" stroke-width="3"/>
+<path d="M-128 66 l16 28 h-32 z" fill="url(#redg)"/>
+<rect x="-104" y="78" width="6" height="14" rx="3" fill="#fff"/>
+<rect x="-101" y="96" width="6" height="4" rx="2" fill="#fff"/>
+<rect x="40" y="-80" width="140" height="10" rx="5" fill="#2A2D31"/>
+<rect x="40" y="-56" width="180" height="10" rx="5" fill="#2A2D31"/>
+<rect x="40" y="-32" width="120" height="10" rx="5" fill="#2A2D31"/>
+<circle cx="120" cy="120" r="26" fill="#2A2D31"/>
+</g>
+</svg>

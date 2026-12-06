@@ -1,10 +1,32 @@
 {
-  "name": "heavy-papaya-019783.framer.app",
+  "name": "looksy",
   "version": "1.0.0",
   "private": true,
-  "description": "Static HTML clone of https://heavy-papaya-019783.framer.app/",
+  "description": "LOOKSY — Digital Safety, Made Clear.",
   "scripts": {
-    "preview": "npx serve .",
-    "start": "npx serve ."
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "build:carousel": "esbuild carousel/emergency-guide.tsx --bundle --format=iife --jsx=automatic --outfile=public/assets/js/emergency-carousel.js --minify",
+    "build:insights": "node scripts/build-insights.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.0",
+    "fast-xml-parser": "^5.12.1",
+    "next": "^15.5.0",
+    "ogl": "^1.0.11",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "esbuild": "^0.25.9",
+    "postcss": "^8.5.0",
+    "puppeteer-core": "^25.19.0",
+    "tailwindcss": "^4.1.0",
+    "typescript": "^5.7.0"
   }
 }
