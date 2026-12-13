@@ -208,7 +208,7 @@ new MutationObserver(ensureWS).observe(document.documentElement,{childList:true,
    and its SPA router cannot load non-Framer routes. Restore correct hrefs
    and force full page loads for internal navigation. */
 (function(){
-var R={"threat scanner":"/threat-scanner","security insights":"/security-insights","emergency guide":"/emergency-guide","about":"/about","home":"/","looksy":"/"};
+var R={"scan something suspicious":"/threat-scanner","threat scanner":"/threat-scanner","security insights":"/security-insights","emergency guide":"/emergency-guide","about":"/about","home":"/","looksy":"/"};
 function norm(s){return (s||'').replace(/\s+/g,' ').trim().toLowerCase().replace(/\s*→\s*$/,'').trim()}
 var scheduled=false;
 function fix(){
